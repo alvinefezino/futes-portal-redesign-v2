@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@theme{--color-green:#006400;--color-deep:#06340f;--color-orange:#ff8c00;--color-ink:#9a4d00;--color-paper:#f7f8f5;--font-sans:var(--f-body),system-ui,sans-serif;--font-display:var(--f-head),Georgia,serif}
+html{scroll-behavior:smooth;scrollbar-color:var(--color-green) #e6ebe4}
+:focus-visible{outline:3px solid var(--color-orange);outline-offset:2px}
+@layer components{
+.wrap{max-width:76rem;margin:auto;padding-inline:1.25rem}
+.btn{display:inline-flex;min-height:44px;align-items:center;padding:0 1.25rem;border-radius:4px;font-weight:700}
+}
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .3s ease-out,transform .3s ease-out}
+.js .reveal.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.js .reveal{opacity:1;transform:none}}
+.loader{animation:loader-out .2s ease-in .6s forwards}
+.loader-bar{animation:loader-fill .6s ease-out forwards}
+.seen .loader{display:none}
+@keyframes loader-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes loader-out{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.loader{display:none}}
