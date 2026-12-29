@@ -5,8 +5,8 @@ export default function Footer() {
     <footer className="bg-deep text-white">
       <div className="bg-orange text-neutral-950">
         <div className="wrap flex flex-wrap items-center justify-between gap-4 py-8">
-          <p className="font-display text-3xl">Admissions are open for 2026/2027</p>
-          <a href="https://portal.futes.edu.ng/" className="btn bg-deep text-white">Start your application</a>
+          <p className="font-display text-3xl">Study at FUTES-IYIN</p>
+          <a href="https://portal.futes.edu.ng/" className="btn bg-deep text-white">Visit the admission portal</a>
         </div>
       </div>
       <div className="wrap grid gap-10 py-14 md:grid-cols-[2fr_3fr]">
