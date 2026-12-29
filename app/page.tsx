@@ -11,8 +11,8 @@ const WHY = [
   ["Serene Environment", "A green, cool and secure campus in Iyin-Ekiti, near Ado-Ekiti, with good internet access and easy travel."],
 ];
 const STUDY = [
-  ["Undergraduate", "Apply to one of our departmental programmes.", "undergraduate", `${SITE}/admissions/regular-programs`],
-  ["Pre-Degree", "Start through the Pre-Degree Admissions Portal.", "predegree", "https://portal.futes.edu.ng/foundation/"],
+  ["Undergraduate", "Apply to one of our departmental programmes.", "undergraduate", "/admissions/regular-programs"],
+  ["Pre-Degree", "Start through the Pre-Degree Admissions Portal.", "predegree", "/admissions/pre-degree"],
   ["International Students", "Join our international student community.", "international", `${SITE}/admissions/regular-programs`],
 ];
 const H = "font-display text-4xl md:text-5xl leading-tight text-green";
@@ -37,8 +37,8 @@ export default function Home() {
             <aside className="self-start border-t-8 border-orange bg-paper p-8">
               <h3 className="text-sm font-bold text-ink">Announcement</h3>
               <p className="mt-2 font-display text-3xl">Undergraduate admission</p>
-              <p className="mt-3">Applications for the 2026/2027 academic session are in progress.</p>
-              <a href="https://portal.futes.edu.ng/" className="btn mt-6 bg-green text-white">Apply now</a>
+              <p className="mt-3">Check programmes, cut-off marks and entry requirements.</p>
+              <a href="/admissions/regular-programs" className="btn mt-6 bg-green text-white">View requirements</a>
             </aside>
           </Reveal>
         </section>

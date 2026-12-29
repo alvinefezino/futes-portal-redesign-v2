@@ -4,9 +4,9 @@ const p = (path: string) => SITE + path;
 export type Link = [label: string, href: string];
 export const NAV: { label: string; links: Link[] }[] = [
   { label: "About", links: [["History", "/history"], ["Vision, Mission & Objectives", "/vision-mission"]] },
-  { label: "Administration", links: [["The Visitor", "/officials/visitor"], ["The Pro-Chancellor", "/officials/pro-chancellor"], ["Council Members", p("/administration/council-members")], ["The Vice-Chancellor", p("/officials/vice-chancellor")], ["The Registrar", p("/officials/registrar")], ["The Bursar", p("/officials/bursar")], ["The University Librarian", p("/officials/university-librarian")]] },
-  { label: "Admissions", links: [["Undergraduate", p("/admissions/regular-programs")], ["Pre-Degree", "https://portal.futes.edu.ng/foundation/"]] },
-  { label: "Academics", links: [["Faculties", p("/faculties")], ["Departments", p("/departments")], ["Bulletin", p("/news")], ["Publications", p("/events")]] },
+  { label: "Administration", links: [["The Visitor", "/officials/visitor"], ["The Pro-Chancellor", "/officials/pro-chancellor"], ["Council Members", "/administration/council-members"], ["The Vice-Chancellor", "/officials/vice-chancellor"], ["The Registrar", "/officials/registrar"], ["The Bursar", "/officials/bursar"], ["The University Librarian", "/officials/university-librarian"]] },
+  { label: "Admissions", links: [["Undergraduate", "/admissions/regular-programs"], ["Pre-Degree", "/admissions/pre-degree"]] },
+  { label: "Academics", links: [["Faculties", "/faculties"], ["Departments", p("/departments")], ["Bulletin", p("/news")], ["Publications", p("/events")]] },
   { label: "Reach Us", links: [["Contact Us", p("/contact")], ["FAQs", p("/faq")]] },
 ];
 export const NEWS = [
