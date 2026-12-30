@@ -17,9 +17,24 @@ export default function Navbar() {
   const close = () => { setOpen(null); setMenu(false); };
   useEffect(close, [path]);
 
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const scroll = () => {
+      const y = window.scrollY;
+      if (y < 120) setHidden(false);
+      else if (Math.abs(y - last) < 8) return;
+      else setHidden(y > last);
+      last = y;
+    };
+    window.addEventListener("scroll", scroll, { passive: true });
+    return () => window.removeEventListener("scroll", scroll);
+  }, []);
+  const away = hidden && !menu && !open;
+
   return (
     <header
-      className="relative z-40 border-b border-neutral-200 bg-white"
+      className={`sticky top-0 z-40 border-b border-neutral-200 bg-white transition-[opacity,translate] duration-300 has-focus-visible:pointer-events-auto has-focus-visible:translate-y-0 has-focus-visible:opacity-100 ${away ? "pointer-events-none -translate-y-full opacity-0" : ""}`}
       onKeyDown={(e) => e.key === "Escape" && close()}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(null)}
     >

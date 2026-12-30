@@ -14,20 +14,24 @@ export default function FoundationSignIn({
   portal = PORTAL,
   subtitle = "Sign in to continue your application.",
   signUp = "New applicant? Create an account",
-}: { subtitle?: string; signUp?: string;  title?: string; idLabel?: string; idName?: string; portal?: string }) {
+  heading: Heading = "h2",
+  demo,
+}: { subtitle?: string; signUp?: string;  title?: string; heading?: "h1" | "h2"; demo?: string; idLabel?: string; idName?: string; portal?: string }) {
   const [show, setShow] = useState(false);
   const connected = ACTION !== "";
   return (
     <div className="w-full max-w-md">
-      <h2 className="font-display text-4xl text-green">{title}</h2>
+      <Heading className="font-display text-4xl text-green">{title}</Heading>
       <p className="mt-2">{subtitle}</p>
-      {!connected && (
-        <div className="mt-6 border-l-4 border-orange bg-paper p-4">
-          <p>Sign-in happens on the university portal for now.</p>
-          <a href={portal} className="btn mt-3 bg-green text-white">Sign in on the portal</a>
-        </div>
+      {demo && !connected && (
+        <form action={demo} className="mt-6 space-y-4 border-l-4 border-orange bg-paper p-4">
+          <p className="font-bold">Demo login with a made-up student</p>
+          <label className="block">{idLabel}<input readOnly value="DEMO-0001" className={`${input} mt-1`} /></label>
+          <label className="block">Password<input readOnly type="password" value="demo-only" className={`${input} mt-1`} /></label>
+          <button className="btn w-full cursor-pointer justify-center bg-green text-white">Sign in to the demo</button>
+        </form>
       )}
-      <form action={ACTION || undefined} method="post" className="mt-6">
+      {!demo && <form action={ACTION || undefined} method="post" className="mt-6">
         <fieldset disabled={!connected} className="space-y-5">
           <label className="block font-bold">{idLabel}
             <input name={idName} autoComplete="username" required className={`${input} mt-1 font-normal`} />
@@ -35,17 +39,22 @@ export default function FoundationSignIn({
           <div>
             <label htmlFor="password" className="font-bold">Password</label>
             <div className="mt-1 flex gap-2">
-              <input id="password" name="password" type={show ? "text" : "password"} autoComplete="current-password" required className={input} />
+              <input id="password" name="password" type={show ? "text" : "password"} autoComplete="current-password" required className={`${input} min-w-0`} />
               <button type="button" aria-pressed={show} onClick={() => setShow(!show)} className="btn cursor-pointer border border-green text-green">{show ? "Hide" : "Show"}</button>
             </div>
           </div>
-          <button className="btn w-full justify-center bg-green text-white disabled:opacity-50">Sign in</button>
+          {connected && <button className="btn w-full justify-center bg-green text-white">Sign in</button>}
         </fieldset>
-      </form>
-      <ul className="mt-6 divide-y border-y">
-        <li><a href={portal} className="flex min-h-12 items-center underline">Forgot your sign-in details?</a></li>
+      </form>}
+      {!connected && (
+        <>
+          <a href={portal} className="btn mt-5 w-full justify-center bg-green text-white">Sign in on the university portal</a>
+          {!demo && <p className="mt-2 text-sm">The boxes above are switched off until this site is connected to the portal.</p>}
+        </>
+      )}
+      <ul className="mt-6 divide-y divide-neutral-200 border-t border-neutral-200">
+        <li><a href={portal} className="flex min-h-12 items-center underline">Forgot password?</a></li>
         <li><a href={portal} className="flex min-h-12 items-center underline">{signUp}</a></li>
-        <li><a href="https://portal.futes.edu.ng/" className="flex min-h-12 items-center underline">Portal home</a></li>
       </ul>
     </div>
   );
