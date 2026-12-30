@@ -42,7 +42,7 @@ export default function Sciences() {
         </div>
       </section>
 
-      <section id="departments" className="scroll-mt-6 bg-paper py-16">
+      <section id="departments" className="scroll-mt-24 bg-paper py-16">
         <div className="wrap">
           <h2 className="font-display text-4xl text-green">List of Departments</h2>
           <ol className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">

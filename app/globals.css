@@ -9,9 +9,8 @@ html{scroll-behavior:smooth;scrollbar-color:var(--color-green) #e6ebe4}
 .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .3s ease-out,transform .3s ease-out}
 .js .reveal.show{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.js .reveal{opacity:1;transform:none}}
-.loader{animation:loader-out .2s ease-in .6s forwards}
-.loader-bar{animation:loader-fill .6s ease-out forwards}
-.seen .loader{display:none}
-@keyframes loader-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes loader-out{to{opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){.loader{display:none}}
+.loader{display:none}
+.slow .loader{display:grid}
+.loader-bar{animation:loader-slide 1.2s ease-in-out infinite}
+@keyframes loader-slide{from{transform:translateX(-100%)}to{transform:translateX(200%)}}
+@media(prefers-reduced-motion:reduce){.loader-bar{animation:none;width:100%}}

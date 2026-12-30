@@ -3,6 +3,8 @@ import { Fraunces, Source_Sans_3 } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TopBar from "@/components/TopBar";
+import SiteOnly from "@/components/SiteOnly";
+import Loader from "@/components/Loader";
 import "./globals.css";
 
 const head = Fraunces({ subsets: ["latin"], variable: "--f-head" });
@@ -16,12 +18,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${head.variable} ${body.variable}`} suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.seen)d.classList.add('seen');else{sessionStorage.seen=1;setTimeout(function(){d.classList.add('seen')},1000)}}catch(e){d.classList.add('seen')}" }} /></head>
+      <head><script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.classList.add('js');var t=setTimeout(function(){if(document.readyState!=='complete')d.classList.add('slow')},700);function f(){clearTimeout(t);d.classList.remove('slow')}addEventListener('load',f);setTimeout(f,8000)" }} /></head>
       <body className="bg-white font-sans text-neutral-900 antialiased">
-        <TopBar />
-        <Navbar />
+        <Loader />
+        <SiteOnly><TopBar /><Navbar /></SiteOnly>
         {children}
-        <Footer />
+        <SiteOnly><Footer /></SiteOnly>
       </body>
     </html>
   );

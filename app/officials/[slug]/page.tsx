@@ -22,7 +22,7 @@ export default async function OfficialPage({ params }: Props) {
     <main>
       <PageHeader section="Administration" title={person.role} intro={person.name} />
       <div className="wrap grid gap-12 py-16 lg:grid-cols-[22rem_1fr]">
-        <aside className="order-last lg:order-none lg:sticky lg:top-6 lg:self-start">
+        <aside className="order-last lg:order-none lg:sticky lg:top-24 lg:self-start">
           <Image src={person.photo} alt={person.name} width={441} height={593} priority className="w-full max-w-sm border-b-8 border-orange" />
           <div className="mt-6 max-w-sm border-t-2 border-green pt-4">
             <h2 className="font-bold">{person.role.replace("The ", "")}’s Office</h2>

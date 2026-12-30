@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import Loader from "@/components/Loader";
 import Slideshow from "@/components/Slideshow";
 import Reveal from "@/components/Reveal";
-import { NEWS, SITE } from "@/components/data";
+import { SITE } from "@/components/data";
+import { formatDate, getNews, postUrl } from "@/components/news";
 
 const WHY = [
   ["Comprehensive Education", "Degree programmes with custom-built courses that prepare students for global leadership."],
@@ -17,10 +17,10 @@ const STUDY = [
 ];
 const H = "font-display text-4xl md:text-5xl leading-tight text-green";
 
-export default function Home() {
+export default async function Home() {
+  const news = (await getNews()).slice(0, 3);
   return (
     <>
-      <Loader />
       <main>
         <h1 className="sr-only">Federal University of Technology and Environmental Sciences, Iyin-Ekiti</h1>
         <Slideshow />
@@ -88,14 +88,14 @@ export default function Home() {
         <section className="wrap py-20">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <h2 className={H}>Latest news</h2>
-            <a href={`${SITE}/news`} className="btn border-2 border-green text-green">See all news</a>
+            <a href="/news" className="btn border-2 border-green text-green">See all news</a>
           </div>
           <Reveal className="mt-8 grid gap-8 lg:grid-cols-2">
-            {NEWS.map((a, n) => (
-              <a key={a.slug} href={`${SITE}/news/${a.slug}`} className={`group ${n === 0 ? "lg:row-span-2" : "grid grid-cols-[8rem_1fr] items-start gap-4"}`}>
-                <Image src={`${SITE}/storage/news/${a.img}.jpg`} alt="" width={800} height={500} sizes={n === 0 ? "(min-width: 1024px) 50vw, 100vw" : "128px"} className={`w-full object-cover ${n === 0 ? "aspect-[4/3]" : "aspect-square"}`} />
+            {news.map((a, n) => (
+              <a key={a.slug} href={postUrl(a.slug)} className={`group ${n === 0 ? "lg:row-span-2" : "grid grid-cols-[8rem_1fr] items-start gap-4"}`}>
+                <Image src={a.image} alt="" width={800} height={500} sizes={n === 0 ? "(min-width: 1024px) 50vw, 100vw" : "128px"} className={`w-full object-cover ${n === 0 ? "aspect-[4/3]" : "aspect-square"}`} />
                 <div className={n === 0 ? "mt-4" : ""}>
-                  <p className="text-sm text-ink">{a.date}</p>
+                  <p className="text-sm text-ink">{formatDate(a.date)}</p>
                   <h3 className="font-display text-2xl group-hover:underline">{a.title}</h3>
                 </div>
               </a>
@@ -103,7 +103,7 @@ export default function Home() {
           </Reveal>
           <div className="mt-16 border-t pt-8">
             <h2 className="font-display text-3xl text-green">Upcoming events</h2>
-            <p className="mt-2">No events are scheduled yet. <a href={`${SITE}/news`} className="underline">Check the bulletin for updates</a></p>
+            <p className="mt-2">No events are scheduled yet. <a href="/news" className="underline">Check the bulletin for updates</a></p>
           </div>
         </section>
       </main>
