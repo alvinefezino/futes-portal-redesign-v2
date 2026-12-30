@@ -24,7 +24,7 @@ const TEAM = [
 function Section({ i, children }: { i: number; children: React.ReactNode }) {
   const [id, title] = SECTIONS[i];
   return (
-    <section id={id} className="scroll-mt-6 border-t py-10 first:border-0 first:pt-0">
+    <section id={id} className="scroll-mt-24 border-t py-10 first:border-0 first:pt-0">
       <Reveal>
         <h2 className="mb-4 font-display text-3xl text-green">{title}</h2>
         <div className="max-w-prose space-y-4 text-lg leading-8">{children}</div>
@@ -46,7 +46,7 @@ export default function History() {
       </dl>
 
       <div className="wrap grid gap-12 py-16 lg:grid-cols-[16rem_1fr]">
-        <nav aria-label="On this page" className="lg:sticky lg:top-6 lg:self-start">
+        <nav aria-label="On this page" className="lg:sticky lg:top-24 lg:self-start">
           <p className="font-bold">On this page</p>
           <ul className="mt-2 border-l-4 border-green">
             {SECTIONS.map(([id, title]) => <li key={id}><a href={`#${id}`} className="flex min-h-11 items-center px-4 hover:bg-paper">{title}</a></li>)}

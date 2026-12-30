@@ -6,11 +6,6 @@ export const NAV: { label: string; links: Link[] }[] = [
   { label: "About", links: [["History", "/history"], ["Vision, Mission & Objectives", "/vision-mission"]] },
   { label: "Administration", links: [["The Visitor", "/officials/visitor"], ["The Pro-Chancellor", "/officials/pro-chancellor"], ["Council Members", "/administration/council-members"], ["The Vice-Chancellor", "/officials/vice-chancellor"], ["The Registrar", "/officials/registrar"], ["The Bursar", "/officials/bursar"], ["The University Librarian", "/officials/university-librarian"]] },
   { label: "Admissions", links: [["Undergraduate", "/admissions/regular-programs"], ["Pre-Degree", "/admissions/pre-degree"]] },
-  { label: "Academics", links: [["Faculties", "/faculties"], ["Departments", p("/departments")], ["Bulletin", p("/news")], ["Publications", p("/events")]] },
+  { label: "Academics", links: [["Faculties", "/faculties"], ["Departments", "/departments"], ["Bulletin", "/news"], ["Publications", "/events"]] },
   { label: "Reach Us", links: [["Contact Us", p("/contact")], ["FAQs", p("/faq")]] },
-];
-export const NEWS = [
-  { date: "Dec 25, 2026", title: "Christmas Message from the Vice-Chancellor", img: "kF5VBXiNcqTrZbkZUrNTJ2jlyffCK5FL6bKdr2Vo", slug: "christmas-message-from-the-vice-chancellor" },
-  { date: "Dec 18, 2026", title: "FUTES-IYIN VC Honours Staff, Says Hard Work Must Not Go Unnoticed", img: "JrCZM0kgKAzVUyEBvhWnWHfwZUaAwtQFh8D9JT5B", slug: "futes-iyin-vc-honours-staff-says-hard-work-must-not-go-unnoticed" },
-  { date: "Dec 09, 2026", title: "VC Tasks Lecturers on 21st-Century Skills", img: "qmmLVsUGauQBMvrOHGuWoZqEE31Oxs0rwJw1W107", slug: "futes-iyin-vc-tasks-lecturers-on-21st-century-skills-says-training-must-reflect-in-students-learning" },
 ];

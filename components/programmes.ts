@@ -11,3 +11,18 @@ export const FACULTIES: Faculty[] = [
   { name: "Computing", programmes: [...at180("Computer Science", "Cyber Security", "Software Engineering"), ...at160("Artificial Intelligence", "Data Science", "Information and Communication Technology")] },
   { name: "Basic Medical Sciences", programmes: at160("Human Anatomy", "Physiology") },
 ];
+
+// The Environmental Sciences departments as listed on the faculty's own page. This differs from the
+// admission notices above, so the programme list is left unchanged.
+export const ENVIRONMENTAL_DEPARTMENTS = [
+  "Architecture", "Building Technology", "Estate Management", "Environmental Science and Management",
+  "Industrial Design", "Quantity Surveying", "Surveying and Geoinformatics", "Urban and Regional Planning",
+  "Forestry and Wildlife Management", "Environmental Chemistry and Toxicology",
+];
+
+// The Computing departments as listed on the faculty's own page, in its order. Artificial Intelligence is
+// in the admission notices but not on that page.
+export const COMPUTING_DEPARTMENTS = [
+  "Software Engineering", "Cybersecurity", "Information and Communications Technology", "Data Science",
+  "Computer Science",
+];
